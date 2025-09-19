@@ -1,0 +1,82 @@
+<!-- Load class dependencies, database connections, and session handling -->
+<?php require_once 'classloader.php'; ?>
+
+<!doctype html>
+<html lang="en">
+  <head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+
+    <style>
+      body {
+        font-family: "Arial";
+        background-image: url("https://images.unsplash.com/photo-1501504905252-473c47e087f8?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+      }
+    </style>
+
+    <title>Hello, world!</title> <!-- Page title shown in browser tab -->
+  </head>
+  <body>
+    <div class="container">
+      <div class="row justify-content-center"> <!-- Center content horizontally -->
+        <div class="col-md-8 p-5">
+          <!-- Card UI for login form -->
+          <div class="card shadow">
+            <div class="card-header">
+              <h2>Welcome to the client's panel! Login Now!</h2>
+            </div>
+
+            <!-- Login form -->
+            <form action="core/handleForms.php" method="POST">
+              <div class="card-body">
+                
+                <!-- Display feedback message from session (success or error) -->
+                <?php  
+                if (isset($_SESSION['message']) && isset($_SESSION['status'])) {
+                  if ($_SESSION['status'] == "200") {
+                    // Show green text for success messages
+                    echo "<h1 style='color: green;'>{$_SESSION['message']}</h1>";
+                  } else {
+                    // Show red text for error messages
+                    echo "<h1 style='color: red;'>{$_SESSION['message']}</h1>"; 
+                  }
+                }
+                // Clear the message and status so it doesn’t keep showing on refresh
+                unset($_SESSION['message']);
+                unset($_SESSION['status']);
+                ?>
+
+                <!-- Email input -->
+                <div class="form-group">
+                  <label for="exampleInputEmail1">Username</label>
+                  <input type="email" class="form-control" name="email">
+                </div>
+
+                <!-- Password input -->
+                <div class="form-group">
+                  <label for="exampleInputEmail1">Password</label>
+                  <input type="password" class="form-control" name="password">
+
+                  <!-- Submit button to trigger login -->
+                  <input type="submit" class="btn btn-primary float-right mt-4" name="loginUserBtn">
+                </div>
+
+                <!-- Link to registration page -->
+                <div class="form-group">
+                  <p>Don't have an account yet? You may <a href="register.php"> register here!</a></p>
+                </div>
+              </div>
+            </form>
+            <!-- End login form -->
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
